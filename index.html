@@ -63,8 +63,18 @@ nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--accent)}
 .hero{position:relative;overflow:hidden;padding:64px 0 56px;background:radial-gradient(900px 420px at 90% -10%,#dcebe8 0%,rgba(220,235,232,0) 60%),radial-gradient(700px 380px at -10% 110%,#f3e6d6 0%,rgba(243,230,214,0) 60%)}
 .eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--accent);background:var(--accent2);padding:5px 12px;border-radius:999px;font-weight:700}
-h1{font-size:clamp(26px,6vw,42px);line-height:1.45;margin:18px 0 14px;letter-spacing:.02em}
+h1{font-size:clamp(22px,4.6vw,32px);line-height:1.45;margin:16px 0 16px;letter-spacing:.02em;font-weight:700}
 .lead{font-size:16px;color:#3d4a50;max-width:640px;margin:0}
+.offer{display:grid;gap:12px;margin:0 0 20px}
+.offer-card{background:#fff;border:2px solid #1f4f4b;border-radius:22px;padding:20px 18px 18px;box-shadow:0 12px 30px rgba(31,79,75,.12)}
+.offer-kicker{display:inline-block;margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#1f4f4b}
+.offer-pair{display:grid;gap:14px}
+.offer-item{background:linear-gradient(180deg,#f7fbfa 0%,#eef6f4 100%);border:1px solid #c9ddd9;border-radius:16px;padding:14px 16px 16px}
+.offer-item.warm{background:linear-gradient(180deg,#fffaf4 0%,#f6eadc 100%);border-color:#e4d0b6}
+.offer-item strong{display:block;font-size:clamp(34px,8.4vw,58px);font-weight:900;line-height:1.12;letter-spacing:.01em;color:#122826}
+.offer-item.warm strong{color:#6a3d12}
+.offer-item span{display:block;margin-top:8px;font-size:14px;font-weight:800;line-height:1.45;color:#2b3a40}
+.price-callout{margin:0 0 22px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
 .btn-primary{background:var(--accent);color:#fff}
@@ -87,8 +97,9 @@ h2{font-size:clamp(21px,4.5vw,28px);margin:0 0 8px;letter-spacing:.02em}
 .plan.main{border:2px solid var(--accent)}
 .tag{position:absolute;top:-12px;left:20px;background:var(--accent);color:#fff;font-size:12px;padding:3px 12px;border-radius:999px;font-weight:700}
 .plan h3{margin:0 0 6px;font-size:16px;color:var(--muted);font-weight:600}
-.plan .amt{font-size:34px;font-weight:800;line-height:1.2;letter-spacing:.01em}
-.plan .amt small{font-size:15px;font-weight:600;color:var(--muted)}
+.plan .amt{font-size:clamp(32px,6vw,46px);font-weight:900;line-height:1.15;letter-spacing:.01em;color:#122826}
+.plan.main .amt{color:#6a3d12}
+.plan .amt small{display:block;margin-top:8px;font-size:14px;font-weight:800;color:#2b3a40}
 .plan ul{margin:14px 0 0;padding-left:1.2em;color:#44525a;font-size:15px}
 .plan li{margin:4px 0}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:f}
@@ -122,8 +133,14 @@ footer a{color:var(--muted)}
   .price{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:1fr 1fr}
   .samples{grid-template-columns:1fr 1fr}
-  .hero{padding:92px 0 80px}
+  .hero{padding:72px 0 64px}
   .brand{font-size:15px}
+  .offer-pair{grid-template-columns:1fr 1fr}
+  .offer-card{padding:24px 22px 22px}
+}
+@media(max-width:480px){
+  .offer-item strong{font-size:clamp(32px,11vw,42px)}
+  .offer-card{padding:16px 14px 14px}
 }
 .m{display:none}
 @media(max-width:480px){
@@ -159,6 +176,21 @@ footer a{color:var(--muted)}
     <div class="wrap">
       <span class="eyebrow">TOKYO ・ 個人店と小規模事業者のために</span>
       <h1>東京の個人店に、<br>ホームページを無料で。</h1>
+      <div class="offer" aria-label="料金の要点">
+        <div class="offer-card">
+          <p class="offer-kicker">いま一番伝えたいこと</p>
+          <div class="offer-pair">
+            <div class="offer-item">
+              <strong>制作費無料</strong>
+              <span>見本の制作費は0円。見るだけなら費用はかかりません。</span>
+            </div>
+            <div class="offer-item warm">
+              <strong>1万円ぽっきり</strong>
+              <span>買い切り・1回限り・月額0円でずっと使える</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <p class="lead">ホームページがほしいけれど、費用も手間もかけにくいお店さまへ。見本の制作費は0円です。気に入ってご採用いただく場合のみ、買い切り1万円（税込・お支払いは1回限り）。月額のサブスクではなく、月額0円でずっとそのままお使いいただけます。不要なら費用はかかりません。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/samples/">業種別の見本を見る</a>
@@ -211,10 +243,25 @@ footer a{color:var(--muted)}
     <div class="wrap">
       <h2>料金</h2>
       <p class="sub">費用が発生するのは、見本をご覧になり、ご採用を決めていただいた場合だけです。</p>
+      <div class="offer price-callout" aria-label="料金の要点">
+        <div class="offer-card">
+          <p class="offer-kicker">料金はこれだけ</p>
+          <div class="offer-pair">
+            <div class="offer-item">
+              <strong>制作費無料</strong>
+              <span>見本ページの制作費は0円です。</span>
+            </div>
+            <div class="offer-item warm">
+              <strong>1万円ぽっきり</strong>
+              <span>買い切り・1回限り・月額0円でずっと使える</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="price">
         <div class="plan">
           <h3>見本ページの制作</h3>
-          <div class="amt">0円</div>
+          <div class="amt">制作費無料<small>見本の制作費は0円</small></div>
           <ul>
             <li>お店ごとのホームページ見本を制作</li>
             <li>ご覧いただくだけなら費用なし</li>
@@ -224,7 +271,7 @@ footer a{color:var(--muted)}
         <div class="plan main">
           <span class="tag">ご採用の場合</span>
           <h3>ホームページの公開</h3>
-          <div class="amt">買い切り 1万円<small>（税込・1回限り）</small></div>
+          <div class="amt">1万円ぽっきり<small>買い切り・1回限り・月額0円でずっと使える</small></div>
           <ul>
             <li>本制作と公開</li>
             <li>お支払いは1回限り</li>
